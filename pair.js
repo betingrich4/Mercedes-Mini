@@ -2122,7 +2122,7 @@ case 'vv2': {
         // Create rows for the list with proper URL encoding
         const rows = list.map((v) => ({
             title: v.name || 'ᥙᥒkᥒ᥆ᥕᥒ s𝗍ᥡᥣᥱ',
-            description: 'tap to generate logo,
+            description: 'tap to generate logo',
             id: `${prefix}dllogo https://api-pink-venom.vercel.app/api/logo?url=${encodeURIComponent(v.url)}&name=${encodeURIComponent(q)}`
         }));
 
