@@ -719,7 +719,7 @@ function setupCommandHandlers(socket, number) {
 
     const menuMessage = {
       image: { url: "https://i.ibb.co/ynmqJG8j/vision-v.jpg" },
-      caption: `> 🔮 ᴍᴇʀᴄᴇᴅᴇs ᴍɪɴɪ ʙᴏᴛ ᴍᴇɴᴜ 🔮\n${menuText}`,
+      caption: `> ᴍᴇʀᴄᴇᴅᴇs ᴍɪɴɪ ʙᴏᴛ ᴍᴇɴᴜ\n${menuText}`,
       buttons: [
         {
           buttonId: `${config.PREFIX}quick_commands`,
