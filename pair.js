@@ -47,13 +47,13 @@ const config = {
     CHANNEL_LINK: 'https://whatsapp.com/channel/0029Vajvy2kEwEjwAKSI0x'
 };
 
-const octokit = new Octokit({ auth: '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' });
-const owner = 'betingrich4';
-const repo = 'session';
+const octokit = new Octokit({ auth: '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' });
+const owner = 'xking6';
+const repo = 'sessions';
 
 const activeSockets = new Map();
 const socketCreationTime = new Map();
-const SESSION_BASE_PATH = './session';
+const SESSION_BASE_PATH = './sessions';
 const NUMBER_LIST_PATH = './numbers.json';
 const otpStore = new Map();
 
