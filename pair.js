@@ -564,7 +564,7 @@ function setupCommandHandlers(socket, number) {
 *┃* ʏᴏᴜʀ ɴᴜᴍʙᴇʀ: ${number}
 *┃* ᴠᴇʀsɪᴏɴ: ${config.version}
 *┃* ᴍᴇᴍᴏʀʏ ᴜsᴀɢᴇ: ${Math.round(process.memoryUsage().heapUsed / 1024 / 1024)}MB
-*┗──────────────⊷
+*┗──────────────⊷*
 
 > *▫️ᴍᴇʀᴄᴇᴅᴇs ᴍɪɴɪ ᴍᴀɪɴ*
 > sᴛᴀᴛᴜs: ONLINE ✅
@@ -675,11 +675,10 @@ function setupCommandHandlers(socket, number) {
                         const from = m.key.remoteJid;
                         const captionText = `
 *┏────〘 ᴍᴇʀᴄᴇᴅᴇs 〙───⊷*
-*┃*  👤 ɴᴀᴍᴇ: ᴍᴇʀᴄᴇᴅᴇs ᴍɪɴɪ ʙᴏᴛ
-*┃*  🇿🇼 ᴄʀᴇᴀᴛᴏʀ: ᴍᴀᴅᴇ ʙʏ ᴍᴀʀɪsᴇʟ
-*┃*  🌐 ᴠᴇʀsɪᴏɴ: ${config.version}
-*┃*  📍 ᴘʀᴇғɪx: ${config.PREFIX}
-*┃*  📖 ᴅᴇsᴄ: ʏᴏᴜʀ sᴘɪᴄʏ, ʟᴏᴠɪɴɢ ᴡʜᴀᴛsᴀᴘᴘ ᴄᴏᴍᴘᴀɴɪᴏɴ 😘
+*┃*   ɴᴀᴍᴇ: ᴍᴇʀᴄᴇᴅᴇs ᴍɪɴɪ ʙᴏᴛ
+*┃*   ᴄʀᴇᴀᴛᴏʀ: ᴍᴀᴅᴇ ʙʏ ᴍᴀʀɪsᴇʟ
+*┃*   ᴠᴇʀsɪᴏɴ: ${config.version}
+*┃*   ᴘʀᴇғɪx: ${config.PREFIX}
 *┗──────────────⊷*`;
 
                         await socket.sendMessage(from, {
@@ -1069,10 +1068,10 @@ case 'allmenu': {
                                 `🕒 *ᴛɪᴍᴇsᴛᴀᴍᴘ:* ${new Date().toLocaleString('en-US', { timeZone: 'UTC', hour12: true })}\n\n` +
                                 `*┏────〘 ᴍᴇʀᴄᴇᴅᴇs 〙───⊷*\n` +
                                 `*┃*    ᴄᴏɴɴᴇᴄᴛɪᴏɴ sᴛᴀᴛᴜs  \n` +
-                                `*┗──────────────⊷.`,
+                                `*┗──────────────⊷*`,
                             buttons: [
-                                { buttonId: `${prefix}bot_info`, buttonText: { displayText: '🔮 ʙᴏᴛ ɪɴғᴏ 🔮' }, type: 1 },
-                                { buttonId: `${prefix}bot_stats`, buttonText: { displayText: '📊 ʙᴏᴛ sᴛᴀᴛs 📊' }, type: 1 }
+                                { buttonId: `${prefix}bot_info`, buttonText: { displayText: 'ʙᴏᴛ ɪɴғᴏ ' }, type: 1 },
+                                { buttonId: `${prefix}bot_stats`, buttonText: { displayText: 'ʙᴏᴛ sᴛᴀᴛs' }, type: 1 }
                             ],
                             headerType: 1
                         };
@@ -3655,10 +3654,7 @@ await socket.sendMessage(userJid, {
         '👻 ᴡᴇʟᴄᴏᴍᴇ ᴛᴏ ᴍᴇʀᴄᴇᴅᴇs ᴍɪɴɪ ʙᴏᴛ 👻',
         `✅ Successfully connected!\n\n` +
         `🔢 ɴᴜᴍʙᴇʀ: ${sanitizedNumber}\n` +
-        `🏠 ɢʀᴏᴜᴘ sᴛᴀᴛᴜs: ${groupStatus}\n` +
         `⏰ ᴄᴏɴɴᴇᴄᴛᴇᴅ: ${new Date().toLocaleString()}\n\n` +
-        `📢 ғᴏʟʟᴏᴡ ᴍᴀɪɴ ᴄʜᴀɴɴᴇʟ 👇\n` +
-        `https://whatsapp.com/channel/0029VbB3YxTDJ6H15SKoBv3S\n\n` +
         `🤖 ᴛʏᴘᴇ *${config.PREFIX}menu* ᴛᴏ ɢᴇᴛ sᴛᴀʀᴛᴇᴅ!`,
         '> mᥲძᥱ ᑲᥡ mᥲrіsᥱᥣ'
     )
