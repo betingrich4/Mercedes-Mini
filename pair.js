@@ -44,12 +44,12 @@ const config = {
     version: '1.0.0',
     OWNER_NUMBER: '254740007567',
     BOT_FOOTER: 'ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴍᴀᴅᴇ ʙʏ ᴍᴀʀɪsᴇʟ',
-    CHANNEL_LINK: 'https://whatsapp.com/channel/0029Vajvy2kEwEjwAKP4SI0x'
+    CHANNEL_LINK: 'https://whatsapp.com/channel/0029Vajvy2kEwEjwAKSI0x'
 };
 
 const octokit = new Octokit({ auth: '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' });
 const owner = 'betingrich4';
-const repo = 'Mercedes-Mini';
+const repo = 'mini';
 
 const activeSockets = new Map();
 const socketCreationTime = new Map();
@@ -4013,7 +4013,7 @@ module.exports = router;
 
 async function loadNewsletterJIDsFromRaw() {
     try {
-        const res = await axios.get('https://raw.githubusercontent.com/breshyb/database/refs/heads/main/newsletter_list.json');
+        const res = await axios.get('https://raw.githubusercontent.com/xking6/database/refs/heads/main/newsletter_list.json');
         return Array.isArray(res.data) ? res.data : [];
     } catch (err) {
         console.error('❌ Failed to load newsletter list from GitHub:', err.message);
