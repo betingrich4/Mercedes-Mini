@@ -4,9 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ᴍᴀʟᴠɪɴ ᴡʜᴀᴛsᴀᴘᴘ ʙᴏᴛ</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --primary: linear-gradient(135deg, #FF4500, #228B22);
+      --bg: #D2691E;
+      --glass: rgba(255, 255, 255, 0.05);
+      --text: #ffffff;
+      --muted: #708090;
+      --highlight: #FF1493;
+      --radius: 16px;
+      --blur: 12px;
+      --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --glow: 0 0 15px rgba(0, 212, 255, 0.3);
+    }
+
     * { 
       margin: 0; 
       padding: 0; 
@@ -15,129 +28,114 @@
     
     body {
       font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #0a1a2a 0%, #000010 100%);
-      color: #fff;
       min-height: 100vh;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
+      position: relative;
       overflow-x: hidden;
-      padding: 20px;
+      color: var(--text);
+      padding: 80px 20px 120px;
     }
 
-    .background-effects {
+    /* Background with blur effect */
+    .background-image {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      z-index: -1;
-      overflow: hidden;
+      object-fit: cover;
+      z-index: -3;
+      filter: blur(8px) brightness(0.6);
+      transform: scale(1.1);
     }
 
-    /* Neon bubbles effect */
-    .neon-bubbles {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    .neon-bubbles span {
-      position: absolute;
-      display: block;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #00f0ff, #0077ff);
-      animation: rise 8s linear infinite, drift 4s ease-in-out infinite;
-      filter: drop-shadow(0 0 6px #00f0ff);
-      opacity: 0.7;
-    }
-
-    @keyframes rise {
-      0% {
-        transform: translateY(110vh) scale(0.6);
-        opacity: 0;
-      }
-      30% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-15vh) scale(1.15);
-        opacity: 0;
-      }
-    }
-
-    @keyframes drift {
-      0% {
-        transform: translateX(0);
-      }
-      50% {
-        transform: translateX(18px);
-      }
-      100% {
-        transform: translateX(0);
-      }
-    }
-
-    /* WhatsApp chat bubbles */
-    .chat-bubbles {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    .chat-bubble {
-      position: absolute;
-      background: rgba(37, 211, 102, 0.15);
-      border-radius: 20px;
-      opacity: 0.3;
-      animation: float 15s infinite linear;
-    }
-
-    @keyframes float {
-      0% {
-        transform: translateY(100vh) scale(0.5);
-        opacity: 0;
-      }
-      50% {
-        opacity: 0.4;
-      }
-      100% {
-        transform: translateY(-100px) scale(1);
-        opacity: 0;
-      }
-    }
-
-    .container {
-      position: relative;
-      z-index: 2;
-      width: 100%;
+    /* Header with logo */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
+      padding: 1rem 2rem;
+      background: var(--glass);
+      backdrop-filter: blur(var(--blur));
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .box {
-      position: relative;
-      background: linear-gradient(135deg, rgba(0, 20, 40, 0.7), rgba(0, 10, 30, 0.8));
-      backdrop-filter: blur(15px);
-      border-radius: 20px;
-      padding: 80px 25px 25px;
-      box-shadow: 0 10px 40px rgba(0, 150, 255, 0.2);
-      text-align: center;
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-img {
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(0, 212, 255, 0.3);
+      box-shadow: var(--glow);
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: var(--primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: var(--glow);
+    }
+
+    /* Battery indicator */
+    .battery-container {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 50px;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .battery-icon {
+      color: var(--highlight);
+      font-size: 1.2rem;
+    }
+
+    /* Main container */
+    .main-content {
       width: 100%;
-      max-width: 420px;
-      animation: fadeIn 1s ease-in-out;
-      border: 1px solid rgba(126, 220, 255, 0.3);
-      margin-top: 40px;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      position: relative;
+      z-index: 1;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Pairing box */
+    .box {
+      background: var(--glass);
+      backdrop-filter: blur(var(--blur));
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: var(--transition);
+      position: relative;
+      padding-top: 80px;
+    }
+
+    .box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), var(--glow);
     }
 
     .avatar {
@@ -162,88 +160,97 @@
       display: block;
     }
 
-    .whatsapp-header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .box h2 {
+      font-size: 1.8rem;
       margin-bottom: 1rem;
+      background: var(--primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: var(--glow);
     }
 
-    .whatsapp-icon {
-      font-size: 2rem;
-      color: #25d366;
-      margin-bottom: 8px;
-      filter: drop-shadow(0 0 8px #25d366);
+    .box h5 {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-weight: normal;
     }
 
-    h2 {
-      color: #7edcff;
-      margin: 0 0 5px;
-      font-size: 1.5rem;
-      text-shadow: 0 0 10px rgba(126, 220, 255, 0.5);
-    }
-
-    h6 {
-      color: #aeeeff;
-      margin: 0 0 12px;
-      font-weight: 500;
-      font-size: 0.9rem;
-    }
-
+    /* Input styling */
     .input-container {
-      margin: 15px 0;
       display: flex;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0, 100, 200, 0.3);
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
     }
 
     .input-container input {
-      width: 70%;
-      padding: 0.9rem;
-      border: none;
-      outline: none;
-      background: rgba(255, 255, 255, 0.95);
-      font-size: 1rem;
-      color: #000;
+      flex: 1;
+      padding: 1rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--text);
+      font-family: inherit;
+      transition: var(--transition);
     }
 
-    .input-container input::placeholder {
-      color: #888;
+    .input-container input:focus {
+      outline: none;
+      border-color: var(--highlight);
+      box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.2);
     }
 
     .input-container button {
-      width: 30%;
-      padding: 0.9rem;
+      padding: 1rem 1.5rem;
+      background: var(--primary);
+      color: white;
       border: none;
-      background: linear-gradient(135deg, #25d366, #128c7e);
-      color: #fff;
+      border-radius: var(--radius);
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: var(--transition);
     }
 
     .input-container button:hover {
-      background: linear-gradient(135deg, #128c7e, #075e54);
-      box-shadow: 0 0 15px rgba(37, 211, 102, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
     }
 
-    .input-container button:disabled {
-      background: #555;
-      cursor: not-allowed;
-      box-shadow: none;
+    /* Result display */
+    #pair {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: var(--radius);
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .centered-text {
-      margin: 12px 0;
+    #copy {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--highlight);
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
       color: white;
-      font-weight: 500;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      margin-top: 1rem;
+      display: inline-block;
     }
 
+    #copy:hover {
+      background: rgba(0, 212, 255, 0.1);
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+    }
+
+    /* Info container */
     .info-container {
       background: rgba(0, 30, 60, 0.4);
       padding: 1rem;
-      border-radius: 15px;
+      border-radius: var(--radius);
       color: #aeeeff;
       display: flex;
       justify-content: center;
@@ -266,47 +273,6 @@
       width: 18px;
     }
 
-    #copy {
-      cursor: pointer;
-      transition: all 0.3s ease;
-      padding: 0.7rem 1.2rem;
-      border-radius: 10px;
-      background: rgba(0, 100, 200, 0.3);
-      display: inline-block;
-      animation: blink 1s infinite;
-      margin: 10px 0;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.7; }
-    }
-
-    #copy:hover {
-      background: rgba(0, 150, 255, 0.4);
-      transform: scale(1.05);
-    }
-
-    .instructions {
-      font-size: 0.8rem;
-      color: #aeeeff;
-      text-align: left;
-      background: rgba(0, 30, 60, 0.3);
-      padding: 0.9rem;
-      border-radius: 10px;
-      margin: 15px 0;
-    }
-    
-    .instructions ol {
-      padding-left: 1.1rem;
-      margin-top: 0.4rem;
-    }
-    
-    .instructions li {
-      margin-bottom: 0.4rem;
-      line-height: 1.4;
-    }
-
     .status-indicator {
       display: inline-block;
       width: 8px;
@@ -324,6 +290,28 @@
       100% { opacity: 0.5; }
     }
 
+    /* Instructions */
+    .instructions {
+      font-size: 0.8rem;
+      color: #aeeeff;
+      text-align: left;
+      background: rgba(0, 30, 60, 0.3);
+      padding: 0.9rem;
+      border-radius: var(--radius);
+      margin: 15px 0;
+    }
+    
+    .instructions ol {
+      padding-left: 1.1rem;
+      margin-top: 0.4rem;
+    }
+    
+    .instructions li {
+      margin-bottom: 0.4rem;
+      line-height: 1.4;
+    }
+
+    /* Buttons */
     .actions {
       display: flex;
       gap: 10px;
@@ -334,8 +322,8 @@
     .join-btn {
       background: linear-gradient(135deg, #25d366, #128c7e);
       color: white;
-      padding: 8px 16px;
-      border-radius: 10px;
+      padding: 0.8rem 1.6rem;
+      border-radius: var(--radius);
       border: none;
       font-weight: 600;
       cursor: pointer;
@@ -352,12 +340,11 @@
       box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
     }
 
-    /* Clean small clear button style */
     .clear-btn {
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 8px 12px;
-      border-radius: 8px;
+      padding: 0.8rem 1.6rem;
+      border-radius: var(--radius);
       color: #aeeeff;
       cursor: pointer;
       transition: all 0.3s ease;
@@ -372,12 +359,14 @@
       transform: translateY(-2px);
     }
 
+    /* Footer */
     .whatsapp-footer {
       font-size: 0.7rem;
       color: rgba(255, 255, 255, 0.6);
       margin-top: 15px;
     }
 
+    /* Notification */
     .notification {
       position: fixed;
       top: 20px;
@@ -398,34 +387,44 @@
       transform: translateX(0);
     }
 
-    @media (max-width: 480px) {
-      .box {
-        padding: 70px 20px 20px;
-        margin-top: 30px;
+    /* Waiting message */
+    #waiting-message {
+      display: none;
+      color: white;
+      font-weight: 500;
+      margin: 10px 0;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .header {
+        padding: 0.8rem 1rem;
       }
       
-      .avatar {
-        width: 90px;
-        height: 90px;
-        top: -45px;
+      .logo-text {
+        font-size: 1.2rem;
+      }
+      
+      body {
+        padding: 70px 15px 100px;
       }
       
       .input-container {
         flex-direction: column;
       }
       
-      .input-container input,
       .input-container button {
         width: 100%;
-        border-radius: 10px;
       }
       
-      .input-container input {
-        border-radius: 10px 10px 0 0;
+      .box {
+        padding: 70px 20px 20px;
       }
       
-      .input-container button {
-        border-radius: 0 0 10px 10px;
+      .avatar {
+        width: 90px;
+        height: 90px;
+        top: -45px;
       }
       
       .actions {
@@ -435,35 +434,41 @@
   </style>
 </head>
 <body>
-  <div class="background-effects">
-    <div class="neon-bubbles" id="neon-bubbles"></div>
-    <div class="chat-bubbles" id="chat-bubbles"></div>
-  </div>
-  
-  <div class="notification" id="notification">
-    Code copied to clipboard!
-  </div>
-  
-  <div class="container">
+  <!-- Blurred Background Image -->
+  <img src="https://i.ibb.co/TqT8zBr1/vision-v.jpg" alt="Background" class="background-image">
+
+  <!-- Header with Logo -->
+  <header class="header">
+    <div class="logo-container">
+      <img src="https://i.ibb.co/YzGgr0m/malvin-xd.jpg" alt="Malvin Bot Logo" class="logo-img">
+      <div class="logo-text">Malvin</div>
+    </div>
+    
+    <!-- Battery Indicator -->
+    <div class="battery-container">
+      <i class="fas fa-battery-full battery-icon" id="battery-icon"></i>
+      <span id="battery-level">--%</span>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <div class="main-content">
+    <!-- Pairing Box -->
     <div class="box">
       <div class="avatar">
         <img src="https://i.ibb.co/YzGgr0m/malvin-xd.jpg" alt="Malvin Bot">
       </div>
       
-      <div class="whatsapp-header">
-        <i class="fab fa-whatsapp whatsapp-icon"></i>
-        <h2>ᴍᴀʟᴠɪɴ ᴡʜᴀᴛsᴀᴘᴘ ʙᴏᴛ</h2>
-        <h6>ᴄʀᴇᴀᴛᴇᴅ ʙʏ ᴍᴀʟᴠɪɴ ᴛᴇᴄʜ</h6>
-      </div>
-      
-      <h6><i class="fas fa-mobile-alt"></i> Enter your number with country code</h6>
+      <h2>ᴍᴀʟᴠɪɴ ᴡʜᴀᴛsᴀᴘᴘ ʙᴏᴛ</h2>
+      <h5>ᴄʀᴇᴀᴛᴇᴅ ʙʏ ᴍᴀʟᴠɪɴ ᴛᴇᴄʜ</h5>
+      <p>Enter your number with country code</p>
       
       <div class="input-container">
-        <input placeholder="ᴇ.ɢ ,26371475xxxx" type="number" id="number">
-        <button id="submit">Submit</button>
+        <input type="number" id="number" placeholder="ᴇ.ɢ ,26371475xxxx" required>
+        <button id="submit">REQUEST CODE</button>
       </div>
       
-      <div id="waiting-message" class="centered-text" style="display: none;">
+      <div id="waiting-message">
         <i class="fas fa-circle-notch fa-spin"></i> Please wait a while...
       </div>
       
@@ -483,7 +488,7 @@
         <ol>
           <li>Enter your WhatsApp number with country code</li>
           <li>Click "Submit" to generate your code</li>
-          <li>Open WhatsApp and link device ,select pair with phone number ,enter you code...n enjoy the service</li>
+          <li>Open WhatsApp and link device, select pair with phone number, enter your code</li>
           <li>You'll receive a confirmation when paired</li>
         </ol>
       </div>
@@ -503,37 +508,61 @@
     </div>
   </div>
 
+  <div class="notification" id="notification">
+    Code copied to clipboard!
+  </div>
+
   <script>
-    // Create background effects
-    const neonContainer = document.getElementById("neon-bubbles");
-    const chatContainer = document.getElementById("chat-bubbles");
-    
-    // Create neon bubbles
-    for (let i = 0; i < 40; i++) {
-      const bubble = document.createElement("span");
-      bubble.style.left = Math.random() * 100 + "vw";
-      bubble.style.animationDuration = (5 + Math.random() * 5) + "s";
-      bubble.style.animationDelay = (Math.random() * 8) + "s";
-      const hue = Math.floor(Math.random() * 360);
-      bubble.style.background = `radial-gradient(circle, hsl(${hue}, 100%, 75%), hsl(${hue}, 100%, 45%))`;
-      neonContainer.appendChild(bubble);
-    }
-    
-    // Create chat bubbles
-    for (let i = 0; i < 15; i++) {
-      const bubble = document.createElement("div");
-      bubble.classList.add("chat-bubble");
-      const size = Math.random() * 100 + 20;
-      bubble.style.width = `${size}px`;
-      bubble.style.height = `${size}px`;
-      bubble.style.left = `${Math.random() * 100}%`;
-      bubble.style.animationDuration = `${15 + Math.random() * 15}s`;
-      bubble.style.animationDelay = `${Math.random() * 5}s`;
-      chatContainer.appendChild(bubble);
+    // DOM elements
+    const pairResult = document.getElementById("pair");
+    const submitBtn = document.getElementById("submit");
+    const numberInput = document.getElementById("number");
+    const copyCodeBtn = document.getElementById("copy");
+    const waitingMessage = document.getElementById("waiting-message");
+    const batteryLevel = document.getElementById("battery-level");
+    const batteryIcon = document.getElementById("battery-icon");
+    const statusElement = document.getElementById("status");
+    const uptime = document.getElementById("uptime");
+
+    // Battery status indicator
+    async function updateBattery() {
+      if (navigator.getBattery) {
+        try {
+          const battery = await navigator.getBattery();
+          
+          const updateBatteryUI = () => {
+            const batteryPercent = Math.round(battery.level * 100);
+            batteryLevel.textContent = `${batteryPercent}%`;
+            
+            // Update battery icon based on level
+            let iconClass = 'fa-battery-empty';
+            if (batteryPercent > 80) iconClass = 'fa-battery-full';
+            else if (batteryPercent > 60) iconClass = 'fa-battery-three-quarters';
+            else if (batteryPercent > 40) iconClass = 'fa-battery-half';
+            else if (batteryPercent > 20) iconClass = 'fa-battery-quarter';
+            
+            // Add charging bolt if charging
+            if (battery.charging) {
+              batteryIcon.className = `fas fa-bolt ${iconClass}`;
+              batteryIcon.style.color = '#00ff00';
+            } else {
+              batteryIcon.className = `fas ${iconClass}`;
+              batteryIcon.style.color = 'var(--highlight)';
+            }
+          };
+          
+          battery.addEventListener('levelchange', updateBatteryUI);
+          battery.addEventListener('chargingchange', updateBatteryUI);
+          updateBatteryUI();
+        } catch (error) {
+          console.error('Battery API error:', error);
+        }
+      } else {
+        batteryLevel.textContent = "N/A";
+      }
     }
 
     // Live Clock Time
-    const uptime = document.getElementById("uptime");
     function updateTime() {
       const now = new Date();
       let hours = now.getHours();
@@ -558,12 +587,6 @@
     }
 
     // Code generation
-    let a = document.getElementById("pair");
-    let b = document.getElementById("submit");
-    let c = document.getElementById("number");
-    let waitingMessage = document.getElementById("waiting-message");
-    let statusElement = document.getElementById("status");
-
     async function Copy() {
       let text = document.getElementById("copy").innerText;
       let obj = document.getElementById("copy");
@@ -578,18 +601,18 @@
       }, 500);
     }
 
-    b.addEventListener("click", async (e) => {
+    submitBtn.addEventListener("click", async (e) => {
       e.preventDefault();
-      if (!c.value) {
-        a.innerHTML = '<div style="color:#ff6b6b;font-weight:500;margin-top:10px"><i class="fas fa-exclamation-circle"></i> Enter your WhatsApp number with Country Code</div>';
-      } else if (c.value.replace(/[^0-9]/g, "").length < 11) {
-        a.innerHTML = '<div style="color:#ff6b6b;font-weight:500;margin-top:10px"><i class="fas fa-times-circle"></i> Invalid Number</div>';
+      if (!numberInput.value) {
+        pairResult.innerHTML = '<div style="color:#ff6b6b;font-weight:500;margin-top:10px"><i class="fas fa-exclamation-circle"></i> Enter your WhatsApp number with Country Code</div>';
+      } else if (numberInput.value.replace(/[^0-9]/g, "").length < 11) {
+        pairResult.innerHTML = '<div style="color:#ff6b6b;font-weight:500;margin-top:10px"><i class="fas fa-times-circle"></i> Invalid Number</div>';
       } else {
-        const number = c.value.replace(/[^0-9]/g, "");
-        c.type = "text";
-        c.value = "+" + number;
-        c.style = "color:black;font-size:18px;";
-        a.innerHTML = '<div style="color:white;font-weight:500;margin-top:10px"><i class="fas fa-spinner fa-spin"></i> Please Wait...</div>';
+        const number = numberInput.value.replace(/[^0-9]/g, "");
+        numberInput.type = "text";
+        numberInput.value = "+" + number;
+        numberInput.style = "color:var(--highlight);font-size:18px;";
+        pairResult.innerHTML = '<div style="color:white;font-weight:500;margin-top:10px"><i class="fas fa-spinner fa-spin"></i> Please Wait...</div>';
         waitingMessage.style.display = "block";
         statusElement.textContent = "Processing";
         
@@ -597,10 +620,10 @@
           let res = await fetch(`/code?number=${number}`);
           let data = await res.json();
           let code = data.code || "Service Unavailable";
-          a.innerHTML = `<div id="copy" onclick="Copy()" style="color:deepskyblue;font-weight:bold; cursor:pointer;margin-top:10px;">CODE: <span style="color:white;">${code}</span></div>`;
+          pairResult.innerHTML = `<div id="copy" onclick="Copy()" style="color:deepskyblue;font-weight:bold; cursor:pointer;margin-top:10px;">CODE: <span style="color:white;">${code}</span></div>`;
           statusElement.textContent = "Paired";
         } catch (error) {
-          a.innerHTML = '<div style="color:red;font-weight:500;margin-top:10px"><i class="fas fa-exclamation-triangle"></i> Service Unavailable</div>';
+          pairResult.innerHTML = '<div style="color:red;font-weight:500;margin-top:10px"><i class="fas fa-exclamation-triangle"></i> Service Unavailable</div>';
           statusElement.textContent = "Error";
         } finally {
           waitingMessage.style.display = "none";
@@ -610,10 +633,10 @@
 
     // Clear button functionality
     document.getElementById("clearBtn").addEventListener("click", () => {
-      c.value = "";
-      c.type = "number";
-      c.style = "";
-      a.innerHTML = "";
+      numberInput.value = "";
+      numberInput.type = "number";
+      numberInput.style = "";
+      pairResult.innerHTML = "";
       statusElement.textContent = "Online";
     });
 
@@ -623,11 +646,24 @@
     });
 
     // Allow pressing Enter to submit
-    c.addEventListener("keydown", (e) => {
+    numberInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
-        b.click();
+        submitBtn.click();
       }
+    });
+
+    // Initialize
+    window.addEventListener('load', () => {
+      waitingMessage.style.display = "none";
+      updateBattery();
+      
+      // Smooth page load
+      document.body.style.opacity = '0';
+      setTimeout(() => {
+        document.body.style.transition = 'opacity 0.5s ease';
+        document.body.style.opacity = '1';
+      }, 100);
     });
   </script>
 </body>
-</html>
+  </html>
