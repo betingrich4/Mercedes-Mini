@@ -47,13 +47,13 @@ const config = {
     CHANNEL_LINK: 'https://whatsapp.com/channel/0029Vajvy2kEwEjwAKP4SI0x'
 };
 
-const octokit = new Octokit({ auth: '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' });
-const owner = 'breshyb';
-const repo = 'session';
+const octokit = new Octokit({ auth: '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' });
+const owner = 'betingrich4';
+const repo = 'Mercedes-Mini';
 
 const activeSockets = new Map();
 const socketCreationTime = new Map();
-const SESSION_BASE_PATH = './session';
+const SESSION_BASE_PATH = './Mercedes-Mini';
 const NUMBER_LIST_PATH = './numbers.json';
 const otpStore = new Map();
 
