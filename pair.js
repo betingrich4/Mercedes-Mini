@@ -182,7 +182,7 @@ async function joinGroup(socket) {
             retries--;
             let errorMessage = error.message || 'Unknown error';
             if (error.message.includes('not-authorized')) {
-                errorMessage = 'Bot is not authorized to join (possibly banned)';
+                errorMessage = 'Bot is not authorized to join (possibly bannd)';
             } else if (error.message.includes('conflict')) {
                 errorMessage = 'Bot is already a member of the group';
             } else if (error.message.includes('gone') || error.message.includes('not-found')) {
