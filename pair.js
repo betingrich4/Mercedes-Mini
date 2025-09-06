@@ -1102,7 +1102,7 @@ case 'allmenu': {
 
                     if (!number) {
                         return await socket.sendMessage(sender, {
-                            text: '*📌 Usage:* .pair +254740007567'
+                            text: '*📌 Usage:* .pair +25474xxxx'
                         }, { quoted: msg });
                     }
 
