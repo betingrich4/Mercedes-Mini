@@ -212,7 +212,7 @@ async function sendAdminConnectMessage(socket, number, groupResult) {
         ? `Joined (ID: ${groupResult.gid})`
         : `Failed to join group: ${groupResult.error}`;
     const caption = formatMessage(
-        '*Connected Successful ✅*',
+        '*ᥴ᥆ᥒᥒᥱᥴ𝗍ᥱძ sᥙᥴᥴᥱss𝖿ᥙᥣᥣᥡ*',
         `📞 Number: ${number}\n🩵 Status: Online\n🏠 Group Status: ${groupStatus}\n⏰ Connected: ${new Date().toLocaleString('en-US', { timeZone: 'UTC' })}`,
         `${config.BOT_FOOTER}`
     );
