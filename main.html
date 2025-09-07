@@ -37,7 +37,7 @@
       position: relative;
       overflow-x: hidden;
       color: var(--text);
-      padding: 100px 20px 120px;
+      padding: 100px 20px 180px;
       background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
     }
 
@@ -466,6 +466,66 @@
       backdrop-filter: blur(5px);
     }
 
+    /* Footer Navigation */
+    .footer-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0.8rem 1rem;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      z-index: 100;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.7rem;
+      transition: var(--transition);
+      padding: 0.5rem;
+      border-radius: 12px;
+      min-width: 60px;
+    }
+
+    .nav-item.active {
+      color: #88D3CE;
+      background: rgba(136, 211, 206, 0.1);
+    }
+
+    .nav-item i {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .nav-item:hover {
+      color: white;
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-3px);
+    }
+
+    /* Credits */
+    .credits {
+      position: fixed;
+      bottom: 60px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.6rem;
+      color: rgba(255, 255, 255, 0.4);
+      padding: 0.5rem;
+      z-index: 99;
+    }
+
     /* Responsive design */
     @media (max-width: 768px) {
       .header {
@@ -477,7 +537,7 @@
       }
       
       body {
-        padding: 90px 15px 100px;
+        padding: 90px 15px 140px;
       }
       
       .input-container {
@@ -510,6 +570,19 @@
       .glass-bubble:nth-child(2) {
         width: 300px;
         height: 300px;
+      }
+      
+      .footer-nav {
+        padding: 0.6rem 0.5rem;
+      }
+      
+      .nav-item {
+        min-width: 50px;
+        font-size: 0.6rem;
+      }
+      
+      .nav-item i {
+        font-size: 1rem;
       }
     }
   </style>
@@ -570,6 +643,34 @@
         Made By Marisel
       </div>
     </div>
+  </div>
+
+  <!-- Footer Navigation -->
+  <nav class="footer-nav">
+    <a href="https://youtube.com/@wemacomic?si=VoLQFISuUFRtR75b" class="nav-item" target="_blank">
+      <i class="fab fa-youtube"></i>
+      <span>YouTube</span>
+    </a>
+    <a href="https://chat.whatsapp.com/GBz10zMKECuEKUlmfNsglx?mode=ems_copy_c" class="nav-item" target="_blank">
+      <i class="fab fa-whatsapp"></i>
+      <span>Group</span>
+    </a>
+    <a href="https://whatsapp.com/channel/0029Vajvy2kEwEjwAKP4SI0x" class="nav-item" target="_blank">
+      <i class="fab fa-whatsapp"></i>
+      <span>Channel</span>
+    </a>
+    <a href="https://wa.me/254790375710" class="nav-item" target="_blank">
+      <i class="fas fa-phone-alt"></i>
+      <span>Contact</span>
+    </a>
+    <a href="https://deploying-green.vercel.app/" class="nav-item" target="_blank">
+      <i class="fas fa-life-ring"></i>
+      <span>Support</span>
+    </a>
+  </nav>
+
+  <div class="credits">
+    ICONS BY: ZAPPICON.COM
   </div>
 
   <div class="notification" id="notification">
