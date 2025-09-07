@@ -944,19 +944,19 @@ case 'allmenu': {
 *┗──────────────⊷*
 
 *┏────〘 ᴍᴇʀᴄᴇᴅᴇs 〙───⊷*
-*┃*  🤖 *${config.PREFIX}ai* - Chat with AI
-*┃*  📊 *${config.PREFIX}winfo* - WhatsApp user info
-*┃*  🔍 *${config.PREFIX}whois* - Domain WHOIS lookup
-*┃*  💣 *${config.PREFIX}bomb* - Send multiple messages
-*┃*  🖼️ *${config.PREFIX}getpp* - Fetch profile picture
-*┃*  💾 *${config.PREFIX}savestatus* - Save status
-*┃*  ✍️ *${config.PREFIX}setstatus* - Set status [Not implemented]
-*┃*  🗑️ *${config.PREFIX}deleteme* - Delete user data [Not implemented]
-*┃*  🌦️ *${config.PREFIX}weather* - Weather forecast
-*┃*  🔗 *${config.PREFIX}shorturl* - Shorten URL
-*┃*  📤 *${config.PREFIX}tourl2* - Upload media to link
-*┃*  📦 *${config.PREFIX}apk* - Download APK files
-*┃*  📲 *${config.PREFIX}fc* - Follow newsletter channel
+*┃*  🤖 *${config.PREFIX}ai* 
+*┃*  📊 *${config.PREFIX}winfo* 
+*┃*  🔍 *${config.PREFIX}whois* 
+*┃*  💣 *${config.PREFIX}bomb* 
+*┃*  🖼️ *${config.PREFIX}getpp* 
+*┃*  💾 *${config.PREFIX}savestatus* 
+*┃*  ✍️ *${config.PREFIX}setstatus*
+*┃*  🗑️ *${config.PREFIX}deleteme*
+*┃*  🌦️ *${config.PREFIX}weather* 
+*┃*  🔗 *${config.PREFIX}shorturl* 
+*┃*  📤 *${config.PREFIX}tourl2* 
+*┃*  📦 *${config.PREFIX}apk* 
+*┃*  📲 *${config.PREFIX}fc* 
 *┗──────────────⊷*
 
 > *mᥲძᥱ ᑲᥡ mᥲrіsᥱᥣ*
