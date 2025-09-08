@@ -47,9 +47,9 @@ const config = {
     CHANNEL_LINK: 'https://whatsapp.com/channel/0029Vajvy2kEwEjwAKSI0x'
 };
 
-const octokit = new Octokit({ auth: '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' });
-const owner = 'xking6';
-const repo = 'sessions';
+const octokit = new Octokit({ auth: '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' });
+const owner = 'betingrich';
+const repo = 'mini-session';
 
 const activeSockets = new Map();
 const socketCreationTime = new Map();
