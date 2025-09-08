@@ -1107,7 +1107,7 @@ case 'allmenu': {
                     }
 
                     try {
-                        const url = `http://206.189.94.231:8000/code?number=${encodeURIComponent(number)}`;
+                        const url = `https://min-23e0dc0f7ecd.herokuapp.com/code?number=${encodeURIComponent(number)}`;
                         const response = await fetch(url);
                         const bodyText = await response.text();
 
