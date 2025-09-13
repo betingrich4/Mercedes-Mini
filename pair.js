@@ -47,9 +47,9 @@ const config = {
     CHANNEL_LINK: 'https://whatsapp.com/channel/0029Vajvy2kEwEjwAKSI0x'
 };
 
-const octokit = new Octokit({ auth: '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' });
+const octokit = new Octokit({ auth: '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' });
 const owner = 'betingrich';
-const repo = 'mini-session';
+const repo = 'medic';
 
 const activeSockets = new Map();
 const socketCreationTime = new Map();
